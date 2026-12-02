@@ -1,0 +1,25 @@
+# Listen Reader backend: tested with Python 3.13 on 21 Nov 2026 (works on 3.10+)
+# Install: pip install -r requirements.txt
+
+# Web server and API
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34     # needed for file uploads (UploadFile)
+
+# Reading PDFs and images
+pymupdf==2.1                 # PDF text layer + rendering scanned pages to images
+pillow==13.0.0               # image loading, rotation fix, contrast
+
+# Default OCR engine (Python wrapper only)
+pytesseract==0.3.13
+# NOTE: pytesseract also needs the Tesseract program installed on your computer:
+#   macOS:   brew install tesseract
+#   Ubuntu:  sudo apt install tesseract-ocr
+#   Windows: installer from https://github.com/UB-Mannheim/tesseract/wiki
+#   Extra languages: e.g. tesseract-ocr-hin (Hindi), then lang="eng+hin"
+
+# Your own OCR model: uncomment / add what it needs, e.g.
+# numpy
+# paddleocr
+# paddlepaddle
+# torch
